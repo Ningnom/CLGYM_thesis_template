@@ -1,0 +1,15 @@
+*.acn
+*.acr
+*.alg
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.glg
+*.glo
+*.ist
+*.log
+*.run.xml
+*.synctex.gz
+*.toc
+*.gls

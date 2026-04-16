@@ -1,0 +1,243 @@
+% Author Kasper Tedeby
+% This was made as a CLGYM template when writing my thesis. I worte in English, some minor changes are needed for a Swedish version. 
+
+
+% -------------------------------------------------------------------
+% PREAMBLE
+% -------------------------------------------------------------------
+\pdfminorversion=7
+\documentclass[12pt, a4paper, twoside]{report} 
+
+% --- Basic Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[swedish, british]{babel}
+\usepackage{csquotes}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{lipsum}
+\usepackage[titletoc]{appendix}
+\usepackage{pdfpages}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+
+% --- APA 7 Figure Formatting ---
+\captionsetup[figure]{
+    labelfont={bf},
+    textfont={it},
+    labelsep=newline,
+    justification=raggedright,
+    singlelinecheck=false
+}
+
+% --- APA 7 Table Formatting ---
+\captionsetup[table]{
+    labelfont={bf},
+    textfont={it},
+    labelsep=newline,
+    justification=raggedright,
+    singlelinecheck=false,
+    skip=0.5em
+}
+
+
+% Allows for \note{Description} in figures.
+\newcommand{\note}[1]{%
+    \par\medskip
+    \begin{flushleft}
+        \small
+        \textit{Note.} #1
+    \end{flushleft}
+}
+
+
+
+% This is a custom function I used to include system prompts for AI. The files where saved as .md files.
+\lstdefinestyle{systemprompt}{
+    basicstyle=\small\ttfamily,
+    breaklines=true,
+    breakatwhitespace=false,
+    frame=single,
+    rulecolor=\color{black!30},
+    backgroundcolor=\color{gray!5},
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    extendedchars=true,
+    literate={ö}{{\"o}}1 {ä}{{\"a}}1 {å}{{\aa}}1, 
+    inputencoding=utf8          
+}
+
+% --- APA Referencing Setup (biblatex) ---
+\usepackage[style=apa, backend=biber]{biblatex}
+\addbibresource{references.bib}
+
+% --- APA 7 Bibliography Cleanup ---
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map{
+      \step[fieldset=abstract, null]
+      \step[fieldset=note, null]
+      \step[fieldset=location, null]
+      \step[fieldset=day, null]
+    }
+    \map{
+      \pertype{article}
+      \pertype{book}
+      \pertype{incollection}
+      \pertype{inproceedings}
+      \step[fieldset=urldate, null]
+    }
+  }
+}
+
+% --- Acronyms Setup (glossaries) ---
+\usepackage[acronym, toc]{glossaries}
+\makeglossaries
+\loadglsentries{acronyms.tex}
+
+% --- Other Useful Packages ---
+\usepackage{graphicx}  % For including images
+\usepackage{amsmath}
+\usepackage{enumitem}
+
+% --- Customize Chapter Headings ---
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]
+    {\normalfont\huge\bfseries}
+    {\thechapter.}
+    {1em}
+    {}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+\usepackage{hyperref}  % For clickable links (load last)
+\usepackage{bookmark}
+\usepackage[capitalise]{cleveref}
+
+
+% --- COLOURS ---
+\definecolor{kthblue}{RGB}{25, 84, 166}
+\definecolor{kthlight}{RGB}{114, 159, 207}
+% ---------------
+
+% --- Continuous Numbering Setup ---
+\usepackage{chngcntr}
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+
+
+% -------------------------------------------------------------------
+% DOCUMENT START
+% -------------------------------------------------------------------
+\begin{document}
+
+% This environment creates a custom page and does NOT have a page number
+\begin{titlepage}
+    \newgeometry{top=3cm, bottom=3cm, left=2.5cm, right=2.5cm}
+    \centering 
+
+    % --- 1. Logo (Top Centered) ---
+    \includegraphics[width=3.5cm]{extras/kth_logo.png} 
+    \vspace{1cm}
+
+    % --- 2. Subject & Level ---
+    {\small Degree Project in Education and Technology} \\ 
+    {\small Second Cycle, 30 credits}
+    
+    \vspace{2.5cm}
+
+    % --- 3. Title & Subtitle ---
+    {\Huge \bfseries Thesis Title} \\
+    \vspace{0.5cm}
+    {\Large \itshape Thesis subtitle} \\
+    
+    \vspace{1.5cm}
+
+    % --- 4. Author ---
+    {\large \bfseries \MakeUppercase{Name Name}}
+    
+    \vspace{1cm}
+
+    % --- 5. Image Placeholder (Blue Box) ---
+    \begin{tikzpicture}
+        \node[fill=kthlight, minimum width=15cm, minimum height=9cm] (box) {};
+    \end{tikzpicture}
+
+    % --- 5. Cover Image (Cropped to 15x9cm) ---
+    %\begin{tikzpicture}
+    %    \clip (0,0) rectangle (15,9);
+    %    \node[anchor=center, inner sep=0pt] at (7.5, 4.5) {
+    %        \includegraphics[width=15cm]{extras/cover.png}
+    %    };
+    %\end{tikzpicture}
+
+    \vfill % Push everything down (Page ends here now)
+
+    \restoregeometry
+\end{titlepage}
+% <<< END OF TITLE PAGE ---
+
+
+% We start roman numbering (i, ii, iii) for the ToC, Acronyms, etc.
+\pagenumbering{roman}
+
+% --- Abstracts ---
+\input{chapters/abstract_en.tex}
+\cleardoublepage
+
+\input{chapters/abstract_sv.tex}
+\cleardoublepage
+
+% --- Acknowledgements ---
+\input{chapters/acknowledgements.tex}
+\cleardoublepage
+
+% --- Table of Contents ---
+\tableofcontents
+\cleardoublepage 
+
+% --- List of Acronyms ---
+\printglossary[type=\acronymtype, title=List of Acronyms, nonumberlist]
+\cleardoublepage 
+
+
+\pagenumbering{arabic}
+
+
+% --- Main Content ---
+
+\input{chapters/introduction.tex}
+\input{chapters/method.tex}
+\input{chapters/results.tex}
+\input{chapters/discussion.tex}
+
+% --- Back Matter ---
+\cleardoublepage
+\printbibliography[title={References}, heading=bibintoc]
+
+% --- Appendices ---
+\input{chapters/appendices.tex}
+
+% --- Back Cover Page ---
+\cleardoublepage          
+\thispagestyle{empty}     
+\newgeometry{top=3cm, bottom=3cm, left=2.5cm, right=2.5cm}
+
+\vspace*{\fill}           
+
+
+% Add your trita number here when you have it
+\begin{flushleft}
+    \footnotesize
+    \textbf{Trita number} \\
+    Stockholm, Sweden YYYY \\
+    www.kth.se
+\end{flushleft}
+
+\restoregeometry
+\end{document}
